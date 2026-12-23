@@ -3,14 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Johnson</title>
+  <title>The Johnsons</title>
+  <meta name="description" content="The Johnson family website.">
+  <meta name="theme-color" content="#e6edd8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18210f" media="(prefers-color-scheme: dark)">
   <style>
-    body { margin: 0; background: #5f8a35; }
-    /* Fills the window. On tall screens the crop stays on the face. */
-    img { display: block; width: 100vw; height: 100vh; height: 100dvh; object-fit: cover; object-position: 20% 50%; }
+    :root {
+      color-scheme: light dark;
+      --field: #e6edd8;
+      --ink: #2b3d1a;
+      --shadow: rgb(43 61 26 / .28);
+      --edge: clamp(1rem, 4vmin, 3rem);
+      --name: clamp(2.25rem, 1.2rem + 5vmin, 4.5rem);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --field: #18210f; --ink: #e3b083; --shadow: rgb(0 0 0 / .5); }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: var(--edge);
+      padding: var(--edge);
+      background: var(--field);
+      color: var(--ink);
+      font-family: "Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    h1 { font-size: var(--name); font-weight: 700; line-height: 1; letter-spacing: -.03em; text-align: center; }
+    /* As large as fits: limited by the window's width or by the height left under the name. */
+    img {
+      --ratio: 1.5;
+      display: block;
+      width: min(100vw - 2 * var(--edge), (100vh - 3 * var(--edge) - var(--name)) * var(--ratio), 1500px);
+      width: min(100vw - 2 * var(--edge), (100dvh - 3 * var(--edge) - var(--name)) * var(--ratio), 1500px);
+      height: auto;
+      aspect-ratio: var(--ratio);
+      object-fit: cover;
+      border-radius: clamp(.75rem, 2.5vmin, 1.75rem);
+      box-shadow: 0 1.25rem 3rem -1rem var(--shadow);
+    }
+    @media (max-width: 700px) and (orientation: portrait) { img { --ratio: .8; } }
   </style>
 </head>
 <body>
-  <img src="capybara.jpg" alt="A capybara resting on the grass" width="2400" height="1600">
+  <h1>The Johnsons</h1>
+  <main>
+    <picture>
+      <source media="(max-width: 700px) and (orientation: portrait)" srcset="capybara-tall.jpg" width="1080" height="1350">
+      <img src="capybara.jpg" srcset="capybara-1200.jpg 1200w, capybara.jpg 2400w" sizes="(min-width: 1500px) 1500px, 95vw"
+           width="2400" height="1600" alt="A capybara resting on the grass">
+    </picture>
+  </main>
 </body>
 </html>
